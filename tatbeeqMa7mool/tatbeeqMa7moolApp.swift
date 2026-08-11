@@ -25,15 +25,19 @@ struct tatbeeqMa7moolApp: App {
     }
 
     private func makeChatbaseClient() -> ChatbaseClient? {
-        guard let agentId = Bundle.main.infoDictionary?["AGENT_ID"] as? String else {
+        guard let agentId = (Bundle.main.infoDictionary?["AGENT_ID"] as? String)?
+            .trimmingCharacters(in: .whitespaces), !agentId.isEmpty else {
             return nil
         }
 
+        let baseURL = (Bundle.main.infoDictionary?["API_BASE_URL"] as? String)?
+            .trimmingCharacters(in: .whitespaces) ?? ""
+
         let client: ChatbaseClient
-        if let baseURL = Bundle.main.infoDictionary?["API_BASE_URL"] as? String {
-            client = ChatbaseClient(agentId: agentId, baseURL: baseURL)
-        } else {
+        if baseURL.isEmpty {
             client = ChatbaseClient(agentId: agentId)
+        } else {
+            client = ChatbaseClient(agentId: agentId, baseURL: baseURL)
         }
         registerSharedTools(on: client)
         return client

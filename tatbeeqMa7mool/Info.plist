@@ -5,6 +5,6 @@
 	<key>AGENT_ID</key>
 	<string>${AGENT_ID}</string>
 	<key>API_BASE_URL</key>
-	<string>$(API_BASE_URL)</string>
+	<string>${API_BASE_URL}</string>
 </dict>
 </plist>

@@ -20,10 +20,16 @@ A sample iOS app showing how to build a chat interface on the [ChatbaseSDK](http
 
 ```
 AGENT_ID = your-chatbase-agent-id
-API_BASE_URL = https://www.chatbase.co/api/sdk
 ```
 
-For local development against a local Chatbase instance, set `API_BASE_URL = http://localhost:3000/api/sdk`.
+`API_BASE_URL` is optional — omit it and the SDK uses `https://www.chatbase.co/api/sdk`. To point at a local instance, add:
+
+```
+SLASH = /
+API_BASE_URL = http:$(SLASH)$(SLASH)localhost:3000/api/sdk
+```
+
+xcconfig reads `//` as a comment, so a literal URL truncates to `http:` and requests fail. Use `$(SLASH)`, and don't quote the value.
 
 3. In Xcode, wire the xcconfig to your build configuration:
    - Click the blue project icon in the navigator
