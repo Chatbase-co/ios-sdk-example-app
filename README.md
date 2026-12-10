@@ -1,6 +1,6 @@
-# Chatbase iOS Example App
+# Chatbase iOS Example App: SwiftUI Chat Interface for an AI Agent
 
-A sample iOS app showing how to build a chat interface on the [ChatbaseSDK](https://github.com/Chatbase-co/chatbase-ios-sdk). Built with SwiftUI.
+This is a sample iOS app showing how to build a chat interface for a Chatbase AI agent on the [ChatbaseSDK](https://github.com/Chatbase-co/chatbase-ios-sdk). Built with SwiftUI.
 
 ## What it does
 
@@ -64,3 +64,17 @@ The app depends on [ChatbaseSDK](https://github.com/Chatbase-co/chatbase-ios-sdk
 
 ## Preview
 <img width="301" height="655" alt="image" src="https://github.com/user-attachments/assets/383d910a-294c-4008-a41f-75528c14197f" />
+
+## Frequently asked questions
+
+### How do I build a chat interface for a Chatbase agent in SwiftUI?
+
+Use the [ChatbaseSDK](https://github.com/Chatbase-co/chatbase-ios-sdk). It handles all API communication, models, streaming and the observable `ConversationState`. This app is a working example built with SwiftUI.
+
+### How do I run the example app?
+
+Open `tatbeeqMa7mool.xcodeproj` in Xcode, create `Secrets.xcconfig` with `AGENT_ID = your-chatbase-agent-id`, wire it to your Debug configuration, and build and run with Cmd+R. See Setup above for every step.
+
+### What does the example app show?
+
+Real-time streaming of agent responses, previous conversations with paginated history, client-side tools the agent can invoke mid-turn, end-user identification with a JWT, and message feedback (thumbs up/down) and retry.
